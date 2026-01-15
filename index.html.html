@@ -1,0 +1,180 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AeroVista Airlines</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(120deg, #0b3c5d, #1d6fa5);
+      height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #333;
+    }
+    .card {
+      background: #fff;
+      width: 360px;
+      padding: 28px;
+      border-radius: 12px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+    }
+    h1 {
+      text-align: center;
+      margin: 0 0 6px 0;
+      color: #0b3c5d;
+      letter-spacing: 0.5px;
+    }
+    p.subtitle {
+      text-align: center;
+      margin: 0 0 22px 0;
+      font-size: 14px;
+      color: #666;
+    }
+    .tabs {
+      display: flex;
+      margin-bottom: 20px;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #ddd;
+    }
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 10px;
+      cursor: pointer;
+      font-size: 14px;
+      background: #f4f6f8;
+      color: #555;
+    }
+    .tab.active {
+      background: #0b3c5d;
+      color: #fff;
+    }
+    input {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 14px;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    button {
+      width: 100%;
+      padding: 12px;
+      background: #0b3c5d;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background: #082c44;
+    }
+    .error {
+      display: none;
+      margin-top: 15px;
+      padding: 10px;
+      background: #ffe5e5;
+      color: #b00000;
+      border-radius: 6px;
+      font-size: 14px;
+      text-align: center;
+    }
+    .spinner {
+      display: none;
+      margin: 15px auto;
+      width: 28px;
+      height: 28px;
+      border: 3px solid #ddd;
+      border-top: 3px solid #0b3c5d;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    .footer {
+      text-align: center;
+      margin-top: 18px;
+      font-size: 12px;
+      color: #888;
+    }
+    form { display: none; }
+    form.active { display: block; }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>AeroVista</h1>
+    <p class="subtitle">Member Access</p>
+
+    <div class="tabs">
+      <div class="tab active" data-target="loginForm">Sign In</div>
+      <div class="tab" data-target="signupForm">Sign Up</div>
+    </div>
+
+    <form id="loginForm" class="active">
+      <input type="email" placeholder="Email address" required />
+      <input type="password" placeholder="Password" required />
+      <button type="submit">Sign In</button>
+    </form>
+
+    <form id="signupForm">
+      <input type="text" placeholder="Full name" required />
+      <input type="email" placeholder="Email address" required />
+      <input type="password" placeholder="Create password" required />
+      <button type="submit">Create Account</button>
+    </form>
+
+    <div class="spinner" id="spinner"></div>
+
+    <div id="errorMsg" class="error">
+      Unable to log in. Please try again later.
+    </div>
+
+    <div class="footer">
+      © 2026 AeroVista Airlines
+    </div>
+  </div>
+
+  <script>
+    const tabs = document.querySelectorAll('.tab');
+    const forms = document.querySelectorAll('form');
+    const spinner = document.getElementById('spinner');
+    const errorMsg = document.getElementById('errorMsg');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        tabs.forEach(t => t.classList.remove('active'));
+        forms.forEach(f => f.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById(tab.dataset.target).classList.add('active');
+        errorMsg.style.display = 'none';
+      });
+    });
+
+    forms.forEach(form => {
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        errorMsg.style.display = 'none';
+        spinner.style.display = 'block';
+
+        setTimeout(() => {
+          spinner.style.display = 'none';
+          errorMsg.style.display = 'block';
+        }, 1500);
+      });
+    });
+  </script>
+
+</body>
+</html>
